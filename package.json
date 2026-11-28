@@ -1,0 +1,12 @@
+{
+  "name": "cobble",
+  "version": "1.0.0",
+  "description": "A simpler, more personal browsing experience.",
+  "private": true,
+  "scripts": {
+    "dev": "node server.js",
+    "start": "node server.js",
+    "build": "node --check background.js && node --check js/core.js && node --check js/newtab.js && node --check js/options.js && node --check js/popup.js && node --check js/quotes.js && node --check js/widgets.js && node --check server.js",
+    "lint": "node --check background.js && node --check js/core.js && node --check js/newtab.js && node --check js/options.js && node --check js/popup.js && node --check js/quotes.js && node --check js/widgets.js && node --check server.js"
+  }
+}

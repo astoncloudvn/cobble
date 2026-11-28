@@ -1,4 +1,4 @@
-/* Cobble toolbar popup */
+/* Cobble toolbar popup. Plain JS */
 (function () {
   "use strict";
   const C = window.Cobble, { el, t, store, api } = C;
@@ -40,11 +40,10 @@
       if (await store.set("notes", notes)) { $("qnBody").value = ""; $("qnStatus").textContent = t("noteSaved"); }
     };
 
-    // mini timer
     const card = $("timerCard");
     const disp = el("p", { class: "tdisp", style: "margin:0" });
     const label = el("p", { class: "muted", style: "text-align:center;margin:0" });
-    const ctrls = el("div", { class: "row", style: "justify-content:center;margin-top:6px" });
+    const ctrls = el("div", { class: "row", style: "justify-content:center;margin-top:8px" });
     card.append(label, disp, ctrls);
     let st = await store.get("timerState"), cfg = s;
     function render() {
@@ -54,7 +53,8 @@
       const paused = !st.running && left < total;
       ctrls.replaceChildren(
         el("button", { class: "btn primary", type: "button", text: st.running ? t("pause") : paused ? t("resume") : t("start"), onclick: () => (st.running ? C.timer.pause() : C.timer.start()) }),
-        el("button", { class: "btn", type: "button", text: t("reset"), onclick: () => C.timer.reset() }));
+        el("button", { class: "btn", type: "button", text: t("reset"), onclick: () => C.timer.reset() })
+      );
     }
     store.onChange(async (ch) => { if (ch.timerState || ch.settings) { st = await store.get("timerState"); cfg = await store.get("settings"); render(); } });
     render(); setInterval(render, 500);

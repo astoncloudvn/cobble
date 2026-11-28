@@ -7,17 +7,22 @@
 </head>
 <body class="popup">
   <div class="wrap" id="app">
-    <div class="row">
-      <h1 class="grow"><img src="icons/icon32.png" alt="" />Cobble</h1>
+    <div class="row popup-head">
+      <h1 class="grow"><img src="icons/icon32.png" alt="" width="18" height="18" />Cobble</h1>
       <button class="btn ghost" type="button" id="openSettings">Settings</button>
     </div>
-    <button class="btn primary" type="button" id="openDash">Open dashboard</button>
-    <button class="btn" type="button" id="addTab">Add this tab to links</button>
+    <div class="popup-actions">
+      <button class="btn primary" type="button" id="openDash">Open dashboard</button>
+      <button class="btn" type="button" id="addTab">Add this tab to links</button>
+    </div>
     <section class="card" aria-labelledby="qnTitle">
-      <form id="qn" style="display:flex;flex-direction:column;gap:8px">
-        <label id="qnTitle" for="qnBody" style="font-size:.8em;color:var(--muted)">Quick note</label>
+      <form id="qn" class="stack-sm">
+        <label id="qnTitle" for="qnBody" class="muted">Quick note</label>
         <textarea id="qnBody" class="input"></textarea>
-        <div class="row"><span class="muted grow" id="qnStatus" role="status"></span><button class="btn primary" type="submit" id="qnSave">Save</button></div>
+        <div class="row">
+          <span class="muted grow" id="qnStatus" role="status"></span>
+          <button class="btn primary" type="submit" id="qnSave">Save</button>
+        </div>
       </form>
     </section>
     <section class="card" aria-label="Focus" id="timerCard"></section>

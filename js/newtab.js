@@ -1,4 +1,4 @@
-/* Cobble new tab dashboard */
+/* Cobble new tab dashboard. Plain JS */
 (function () {
   "use strict";
   const C = window.Cobble, { el, t, store } = C;
@@ -9,16 +9,23 @@
     const k = h < 5 ? "night" : h < 12 ? "morning" : h < 18 ? "afternoon" : h < 22 ? "evening" : "night";
     return t(k) + (S.name ? ", " + S.name : "") + ".";
   }
+
   function fmtTime(d) {
     const o = { hour: "2-digit", minute: "2-digit", hour12: !S.clock24 };
     if (S.showSeconds) o.second = "2-digit";
     return d.toLocaleTimeString(C.lang === "vi" ? "vi-VN" : undefined, o);
   }
+
   function fmtDay(d) {
-    if (S.dateFormat === "iso") return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
-    const o = S.dateFormat === "short" ? { weekday: "short", month: "short", day: "numeric" } : { weekday: "long", month: "long", day: "numeric", year: "numeric" };
+    if (S.dateFormat === "iso") {
+      return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+    }
+    const o = S.dateFormat === "short"
+      ? { weekday: "short", month: "short", day: "numeric" }
+      : { weekday: "long", month: "long", day: "numeric", year: "numeric" };
     return d.toLocaleDateString(C.lang === "vi" ? "vi-VN" : undefined, o);
   }
+
   function tickHero() {
     const d = new Date();
     document.getElementById("greet").textContent = greeting();
@@ -77,7 +84,8 @@
         el("button", { class: "btn icon", type: "button", title: t("moveDown"), "aria-label": t("moveDown") + " " + t(w.id), disabled: idx === S.widgets.length - 1, text: "→", onclick: () => saveWidgets((ws) => { const [m] = ws.splice(idx, 1); ws.splice(idx + 1, 0, m); }) }),
         el("button", { class: "btn icon", type: "button", title: t("smaller"), "aria-label": t("smaller") + " " + t(w.id), disabled: span <= 1, text: "−", onclick: () => saveWidgets((ws) => { ws[idx].size = Math.max(1, span - 1); }) }),
         el("button", { class: "btn icon", type: "button", title: t("bigger"), "aria-label": t("bigger") + " " + t(w.id), disabled: span >= cols, text: "+", onclick: () => saveWidgets((ws) => { ws[idx].size = Math.min(cols, span + 1); }) }),
-        el("button", { class: "btn", type: "button", text: w.on ? t("hide") : t("show"), onclick: () => saveWidgets((ws) => { ws[idx].on = !ws[idx].on; }) }));
+        el("button", { class: "btn", type: "button", text: w.on ? t("hide") : t("show"), onclick: () => saveWidgets((ws) => { ws[idx].on = !ws[idx].on; }) })
+      );
       const card = el("section", { class: "card" + (w.on ? "" : " off"), style: "grid-column: span " + span, "aria-label": t(w.id) },
         bar, el("h2", null, el("span", { text: t(w.id) }), head), body);
       grid.append(card);
@@ -86,6 +94,7 @@
 
   function applyStatic() {
     document.title = (C.lang === "vi" ? "Tab mới" : "New Tab") + " · Cobble";
+    document.getElementById("bgBtn").textContent = t("background");
     document.getElementById("customize").textContent = editing ? t("done") : t("customize");
     document.getElementById("settingsLink").textContent = t("settings");
     document.getElementById("app").classList.toggle("editing", editing);
@@ -105,6 +114,7 @@
     await renderAll();
     clearInterval(clockIv);
     clockIv = setInterval(tickHero, 1000);
+    document.getElementById("bgBtn").addEventListener("click", () => C.openBackgroundDialog());
     document.getElementById("customize").addEventListener("click", () => { editing = !editing; applyStatic(); renderGrid(); });
     store.onChange((ch) => {
       if (ch.settings) { renderAll(); return; }
