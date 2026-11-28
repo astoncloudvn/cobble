@@ -106,7 +106,7 @@ Cobble is designed with privacy in mind. Personal settings and data are stored l
 
 ## Developer
 
-Developed by **[neotwis](https://github.com/neotwis)**.
+Developed by **[neotwis](https://github.com/astoncloudvn)**.
 
 ## License
 
