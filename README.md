@@ -2,7 +2,7 @@
 
 A simpler, more personal browsing experience.
 
-[![Version](https://img.shields.io/badge/version-1.0.0-2E8B57?style=flat-square)](https://github.com/neotwis/cobble)
+[![Version](https://img.shields.io/badge/version-1.0.1-2E8B57?style=flat-square)](https://github.com/neotwis/cobble)
 [![License](https://img.shields.io/badge/license-MIT-blue?style=flat-square)](LICENSE)
 
 ## Download

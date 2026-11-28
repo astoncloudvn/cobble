@@ -1,6 +1,6 @@
 {
   "name": "cobble",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "A simpler, more personal browsing experience.",
   "private": true,
   "scripts": {

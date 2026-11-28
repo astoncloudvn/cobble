@@ -22,7 +22,7 @@
     const alarmTimers = {};
     return {
       runtime: {
-        getManifest: () => ({ version: "1.0.0" }),
+        getManifest: () => ({ version: "1.0.1" }),
         getURL: (p) => p,
         openOptionsPage: () => { if (g.location) g.location.href = "options.html"; },
         onInstalled: { addListener: () => {} }
